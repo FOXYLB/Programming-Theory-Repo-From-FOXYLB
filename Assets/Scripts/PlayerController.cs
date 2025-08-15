@@ -5,7 +5,22 @@ public class PlayerController : MonoBehaviour
 {
 
     private Rigidbody _rb;
-    public float speed;
+    private float _speed = 10;
+    public float speed  //Encapsulation of player speed with preventing negative numbers
+    {
+        get { return _speed; }
+        set
+        {
+            if (value < 0)
+            {
+                Debug.LogError("Can't set player speed a negative value");
+            }
+            else
+            {
+                _speed = value;
+            }
+        }
+    }
     public float jumpPower;
     private bool onGround;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -27,8 +42,8 @@ public class PlayerController : MonoBehaviour
         float horizontalInput = Input.GetAxis("Horizontal");
         float verticalInput = Input.GetAxis("Vertical");
 
-        _rb.AddForce(Vector3.forward * speed * horizontalInput, ForceMode.Acceleration);
-        _rb.AddForce(Vector3.right * speed * verticalInput, ForceMode.Acceleration);
+        _rb.AddForce(Vector3.forward * speed * verticalInput, ForceMode.Acceleration);
+        _rb.AddForce(Vector3.right * speed * horizontalInput, ForceMode.Acceleration);
     }
 
     void Jump()
